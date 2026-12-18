@@ -1,0 +1,15 @@
+services:
+  langflow:
+    image: langflowai/langflow:latest
+    container_name: langflow-watsonx
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:7860:7860"
+    env_file:
+      - .env
+    volumes:
+      - langflow_data:/app/langflow
+
+volumes:
+  langflow_data:
+    name: langflow_data
